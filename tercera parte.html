@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta: Tú y yo tenemos algo pendiente</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #0002;
+            padding: 45px 35px;
+        }
+        
+        .letter-title {
+            text-align: center;
+            color: #3730a3;
+            font-size: 2.3em;
+            margin-bottom: 30px;
+            letter-spacing: 1.5px;
+        }
+        
+        .letter-content {
+            font-size: 1.5em;
+            color: #22223b;
+            line-height: 1.8;
+            text-align: center;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="audioMsg" style="display:none; text-align:center; color:#b91c1c; font-size:1.1em; margin-bottom:10px;">Haz clic en cualquier parte para activar el audio</div>
+    <div class="container">
+        <div class="letter-title">Tú y yo tenemos algo pendiente</div>
+        <div class="letter-content">
+            pero anda, ponte cómoda y sin prisa<br> te esperaré toda mi vida
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:40px;">
+            <button onclick="window.location.href='segunda parte.html'" style="font-size:1.1em; background:#a5b4fc; color:#3730a3; border:none; border-radius:7px; padding:10px 30px; cursor:pointer;">Anterior</button>
+            <button onclick="window.location.href='cuarta parte.html'" style="font-size:1.1em; background:#6366f1; color:#fff; border:none; border-radius:7px; padding:10px 30px; cursor:pointer;">Siguiente</button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var audio = document.getElementById('audioPlayer');
+            var msg = document.getElementById('audioMsg');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play().catch(function() {
+                    if (msg) msg.style.display = 'block';
+                    document.body.addEventListener('click', function activarAudio() {
+                        audio.play();
+                        if (msg) msg.style.display = 'none';
+                        document.body.removeEventListener('click', activarAudio);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de Ber y Chiquinquirá</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0001;
+            padding: 40px 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #3730a3;
+            font-size: 2.7em;
+            margin-bottom: 30px;
+        }
+        
+        .diary-entry {
+            font-size: 1.35em;
+            color: #22223b;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="audioMsg" style="display:none; text-align:center; color:#b91c1c; font-size:1.1em; margin-bottom:10px;">Haz clic en cualquier parte para activar el audio</div>
+    <div class="container">
+        <h1>Historia de Ber y Chiquinquirá</h1>
+        <div class="diary-entry">
+            Recuerdo el día que te conocí, esa noche hace seis años cuando me sentía mal. Me escribiste al privado y lo primero que hiciste fue hacerme reír. Te conocí como Louren. Yo no estaba enamorado de ti, me contabas tus cosas y tú me dijiste que te gustaba
+            Rodrigo y un día que salieron me dijiste que él te robó un beso y tú me dijiste que se callaron y siguieron su camino. Tú dijiste que querías a un chico que te ame como yo amaba a Mini y literalmente me decías que me ibas a violar, que me
+            ibas a desnudar y no lo niego, me gustaba mucho y yo te molestaba y te decía plana y todas esas cosas y tú me decías que no era y me decías que me atarías a una silla y me violarías y me robarías y literalmente me robaste esa tarde cuando
+            yo estaba encima de un tractor. Tú me decías algo que me querías decir, yo ya sabía qué era pero me hice el tonto y tú me dijiste que querías que yo fuera tu novio y de la emoción salté y pegué mi cabeza por el techo. Sé que esta historia
+            no cambiará nada pero quiero que sepas que pasaron 6 años y te amo desde el primer día que te vi y sé que no te olvidaré, siempre te amaré y siempre te esperaré mi chiquita hermosa.
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:40px;">
+            <button onclick="window.location.href='septima parte.html'" style="font-size:1.1em; background:#a5b4fc; color:#3730a3; border:none; border-radius:7px; padding:10px 30px; cursor:pointer;">Anterior</button>
+            <button onclick="window.location.href='carta.html'" style="font-size:1.1em; background:#10b981; color:#fff; border:none; border-radius:7px; padding:10px 30px; cursor:pointer;">Finalizar</button>
+        </div>
+    </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var audio = document.getElementById('audioPlayer');
+            var msg = document.getElementById('audioMsg');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play().catch(function() {
+                    if (msg) msg.style.display = 'block';
+                    document.body.addEventListener('click', function activarAudio() {
+                        audio.play();
+                        if (msg) msg.style.display = 'none';
+                        document.body.removeEventListener('click', activarAudio);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
